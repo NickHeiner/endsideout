@@ -1,0 +1,14 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      # .devcontainer lives in the repo, so the parent dir is the repo root.
+      - ..:/workspace:cached
+    command: sleep infinity
+    environment:
+      RAILS_ENV: development
+      # Rails 8 generates a dummy secret when none is configured; credentials are
+      # not load-bearing for the test suite (CI runs without RAILS_MASTER_KEY).
+      SECRET_KEY_BASE_DUMMY: "1"

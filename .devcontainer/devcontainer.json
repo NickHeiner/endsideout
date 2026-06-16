@@ -1,0 +1,12 @@
+{
+  "name": "End Side Out",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/workspace",
+  "forwardPorts": [3000],
+  "postCreateCommand": "cd /workspace && git config --global --add safe.directory /workspace && bundle install && bin/rails db:prepare && bin/rails db:test:prepare",
+  "containerEnv": {
+    "RAILS_ENV": "development",
+    "SECRET_KEY_BASE_DUMMY": "1"
+  }
+}
